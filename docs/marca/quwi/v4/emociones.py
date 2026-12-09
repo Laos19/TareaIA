@@ -1,0 +1,20 @@
+# nombre: (ojos, boca, accesorios_de_ánimo, extras, pose)
+MOODS = {
+ "feliz":       ("normal", "w", (), ("rubor",), "pie"),
+ "listo":       ("sparkle", "open", (), ("brillo", "rubor"), "pie"),
+ "vincha":      ("happy", "grin", ("vincha",), ("rubor",), "brazos_arriba"),
+ "aburrido":    ("half", "flat", (), (), "pie"),
+ "asomado":     ("shock", "o", (), (), "pie"),
+ "suplica":     ("teary", "wobble", (), ("rubor",), "pie"),
+ "sudando":     ("worried", "wobble", (), ("sudor",), "pie"),
+ "llorando":    ("squeeze", "open", (), ("lagrimas",), "pie"),
+ "derretido":   ("teary", "wobble", (), ("sudor",), "derretido"),
+ "enojado":     ("angry", "frown", (), (), "pie"),
+ "ojos_rojos":  ("glow", "none", (), (), "pie"),
+ "dormido":     ("closed", "o", (), ("zzz",), "pie"),
+ "solito":      ("dot", "frown", (), (), "pie"),
+ "celebra":     ("happy", "open", (), ("confeti", "rubor"), "brazos_arriba"),
+ "musica":      ("closed", "grin", ("audifonos",), ("notas", "rubor"), "pie"),
+ "relax":       ("normal", "grin", ("lentes_sol",), (), "pie"),
+ "on_fire":     ("sparkle", "grin", (), ("llama", "rubor"), "pie"),
+}

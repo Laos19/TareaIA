@@ -83,4 +83,10 @@ object RachaQuwi {
     fun pelaje(c: Context): Pelaje = runCatching { Pelaje.valueOf(prefs(c).getString("pelaje", null) ?: "") }.getOrDefault(Pelaje.Naranja)
 
     fun cambiarPelaje(c: Context, p: Pelaje) = prefs(c).edit().putString("pelaje", p.name).apply()
+
+    /** Por defecto, los lentes redondos del diseño original. */
+    fun accesorio(c: Context): AccesorioQuwi =
+        runCatching { AccesorioQuwi.valueOf(prefs(c).getString("accesorio", null) ?: "") }.getOrDefault(AccesorioQuwi.Lentes)
+
+    fun cambiarAccesorio(c: Context, a: AccesorioQuwi) = prefs(c).edit().putString("accesorio", a.name).apply()
 }

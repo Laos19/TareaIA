@@ -39,8 +39,8 @@ internal fun AuthScreen(
     ) {
         Column(Modifier.widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(20.dp)) {
             SurfaceCard {
-                androidx.compose.foundation.Image(
-                    androidx.compose.ui.res.painterResource(com.tareia.app.R.drawable.quwi_naranja_feliz), null,
+                QuwiDibujo(
+                    com.tareia.app.quwi.AnimoQuwi.Feliz, com.tareia.app.quwi.Pelaje.Naranja, com.tareia.app.quwi.AccesorioQuwi.Lentes,
                     Modifier.size(120.dp, 137.dp).align(Alignment.CenterHorizontally),
                 )
                 PageHeading("QuwiNotes", "Accede con Google para administrar tus actividades académicas")

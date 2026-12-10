@@ -27,6 +27,7 @@ class QuwiWidget : AppWidgetProvider() {
         private fun pintar(context: Context, manager: AppWidgetManager, ids: IntArray) {
             val estado = RachaQuwi.estado(context)
             val pelaje = RachaQuwi.pelaje(context)
+            val capa = RachaQuwi.accesorio(context).capa(estado.animo)
             val numero = if (estado.grupo.claro) 0xFFFF8A1F.toInt() else 0xFFFFFFFF.toInt()
             val frase = if (estado.grupo.claro) 0xFFE07A1F.toInt() else 0xEBFFFFFF.toInt()
             val abrir = PendingIntent.getActivity(
@@ -36,6 +37,10 @@ class QuwiWidget : AppWidgetProvider() {
             val vista = RemoteViews(context.packageName, R.layout.widget_quwi).apply {
                 setInt(R.id.widget_raiz, "setBackgroundResource", estado.grupo.fondo)
                 setImageViewResource(R.id.widget_quwi, estado.animo.dibujo(pelaje))
+                if (capa != null) {
+                    setImageViewResource(R.id.widget_accesorio, capa)
+                    setViewVisibility(R.id.widget_accesorio, android.view.View.VISIBLE)
+                } else setViewVisibility(R.id.widget_accesorio, android.view.View.GONE)
                 setTextViewText(R.id.widget_numero, estado.racha.toString())
                 setTextColor(R.id.widget_numero, numero)
                 setInt(R.id.widget_llama, "setColorFilter", numero)

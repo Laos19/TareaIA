@@ -42,3 +42,28 @@ class SelectorQuwiTest {
         AnimoQuwi.entries.forEach { a -> assertEquals(1, GrupoRacha.entries.count { a in it.animos }) }
     }
 }
+
+class AccesorioQuwiTest {
+    @Test fun en_la_oscuridad_no_hay_accesorio() {
+        AccesorioQuwi.entries.forEach { assertEquals(null, it.capa(AnimoQuwi.OjosRojos)) }
+    }
+
+    @Test fun lentes_no_van_sobre_lentes_de_sol() {
+        assertEquals(null, AccesorioQuwi.Lentes.capa(AnimoQuwi.Relax))
+        assertTrue(AccesorioQuwi.Corbata.capa(AnimoQuwi.Relax) != null)
+    }
+
+    @Test fun casco_no_va_sobre_audifonos_ni_vincha() {
+        assertEquals(null, AccesorioQuwi.Casco.capa(AnimoQuwi.Musica))
+        assertEquals(null, AccesorioQuwi.Casco.capa(AnimoQuwi.Vincha))
+    }
+
+    @Test fun derretido_usa_la_capa_desplazada_y_sin_corbata() {
+        assertEquals(com.tareia.app.R.drawable.quwi_acc_lentes_derretido, AccesorioQuwi.Lentes.capa(AnimoQuwi.Derretido))
+        assertEquals(null, AccesorioQuwi.Corbata.capa(AnimoQuwi.Derretido))
+    }
+
+    @Test fun sin_accesorio_nunca_dibuja_capa() {
+        AnimoQuwi.entries.forEach { assertEquals(null, AccesorioQuwi.Ninguno.capa(it)) }
+    }
+}

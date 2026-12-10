@@ -671,7 +671,12 @@ internal fun TareIAApp(activity: ComponentActivity, incomingShare: IncomingShare
                                     dep.gestorActividades.buscar(task.id)?.let { actividad ->
                                         runCatching {
                                             if (actividad.estaCompletada()) dep.gestorActividades.reabrir(actividad)
-                                            else dep.gestorActividades.marcarCompletada(actividad)
+                                            else {
+                                                dep.gestorActividades.marcarCompletada(actividad)
+                                                // Completar algo cuenta para la racha de Quwi (Inicio y widget).
+                                                com.tareia.app.quwi.RachaQuwi.registrarHoy(context)
+                                                com.tareia.app.QuwiWidget.refrescar(context)
+                                            }
                                         }.onFailure { syncMessage = it.localizedMessage ?: "No se pudo cambiar el estado." }
                                     }
                                     refrescar()

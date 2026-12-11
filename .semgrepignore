@@ -7,3 +7,5 @@ docs/historico/
 **/*.test.ts
 **/*Test.kt
 acceptance/
+# Skills de terceros para Claude Code (herramientas de diseño del equipo, no forman parte de la app)
+.claude/skills/

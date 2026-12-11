@@ -22,6 +22,24 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 const sections = [
   {
+    path: 'docs/telemetria/reporte-telemetria.html',
+    title: 'Reporte de telemetría de utilización',
+    desc: 'Estudiantes activos, uso diario, funciones y pantallas más usadas, y lectura frente a los objetivos medibles. Lo genera cada semana el workflow telemetria.yml.',
+    tag: 'Uso del producto',
+  },
+  {
+    path: 'docs/entrega/ENTREGA-Unidad-III.html',
+    title: 'Entrega de la Unidad III',
+    desc: 'Cada criterio de la rúbrica con su evidencia: semanas 1 a 4, novedades de la versión 3.0.0 y pendientes del equipo.',
+    tag: 'Entrega',
+  },
+  {
+    path: 'docs/evidencias/',
+    title: 'Videos de presentación y de usuarios',
+    desc: 'Guion del video de venta (máx. 10 min) y registro de los 50 videos de estudiantes usando QuwiNotes.',
+    tag: 'Evidencias',
+  },
+  {
     path: 'kotlin/',
     title: 'App Android (Dokka)',
     desc: 'Cada clase, método y propiedad de la app Kotlin: dominio, casos de uso, IA, infraestructura y conexión con la nube.',
@@ -98,8 +116,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TARE·IA · Documentación técnica</title>
-<meta name="description" content="Documentación técnica y reportes de TARE·IA, asistente académico Android.">
+<title>QuwiNotes · Documentación técnica</title>
+<meta name="description" content="Documentación técnica y reportes de QuwiNotes (antes TARE·IA), asistente académico Android.">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d2330;--muted:#5b6474;--line:#e3e0d8;--card:#ffffff;--accent:#0f766e}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;--card:#191d26;--accent:#5eead4}}
@@ -120,8 +138,10 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <main>
-<h1>TARE·IA</h1>
-<p class="lead">Asistente académico Android que convierte apuntes y avisos del aula virtual en actividades, planes de estudio y recordatorios.
+<h1>QuwiNotes</h1>
+<p class="lead">Antes TARE·IA. Asistente académico Android que convierte apuntes y avisos del aula virtual en actividades, planes de estudio y recordatorios; Quwi, la mascota, cuida tu racha de estudio.
+<a href="https://github.com/${esc(repo)}/releases/latest">Descargar el APK</a> ·
+Autores: Adriana Rafaela Laos González y Antony Piero Solorzano Zegarra.
 Curso SI-784 Calidad y Pruebas de Software · Universidad Privada de Tacna.</p>
 <section class="grid">
 ${cards || '<p>Aún no hay secciones publicadas.</p>'}

@@ -1,4 +1,6 @@
-# TARE·IA
+# QuwiNotes (antes TARE·IA)
+
+<p align="center"><img src="docs/marca/quwi/v4/svg/quwi-naranja-feliz.svg" width="120" alt="Quwi, la mascota de QuwiNotes"></p>
 
 **Asistente académico Android que convierte apuntes, PDF, capturas y tareas del aula virtual en actividades con
 fecha, planes de estudio y recordatorios.** La IA (Gemini) propone; el estudiante valida; nada llega a Google
@@ -9,17 +11,20 @@ Calendar sin su confirmación.
 
 | | Enlace |
 |---|---|
-| App Android (APK) | [GitHub Releases](https://github.com/Laos19/TareaIA/releases) |
+| App Android (APK) | [Última versión en GitHub Releases](https://github.com/Laos19/TareaIA/releases/latest) |
 | Dashboard de utilización | https://tareia-dashboard.onrender.com — demo `admin@demo.tareia.pe` / `tareia2026` |
 | API REST y Swagger | https://tareia-api.onrender.com/api/health · https://tareia-api.onrender.com/api/docs |
 | Documentación técnica (Dokka + TypeDoc, diagramas, reportes) | https://laos19.github.io/TareaIA/ |
 | Problema y objetivos · FD01–FD04 · presentación | [docs/investigacion](docs/investigacion/) · [docs/fd](docs/fd/) · [docs/presentacion](docs/presentacion/) |
-| Entrega por criterio de la rúbrica | [docs/entrega](docs/entrega/) |
+| Entrega por criterio de la rúbrica (Unidad II y III) | [docs/entrega](docs/entrega/) · [Unidad III](docs/entrega/ENTREGA-Unidad-III.md) |
+| Reporte de telemetría de utilización | [docs/telemetria/reporte-telemetria.md](docs/telemetria/reporte-telemetria.md) (workflow semanal `telemetria.yml`) |
+| Video de presentación y videos de usuarios | [docs/evidencias](docs/evidencias/) |
 
 > El plan gratuito de Render suspende la API tras 15 minutos sin uso: la primera petición puede tardar alrededor de un minuto.
 
 ## Qué hace
 
+- **Quwi y la racha**: la mascota (cuy naranja o turquesa, con accesorios a elegir) cambia de ánimo según la hora y si la racha de estudio peligra; un solo widget de pantalla de inicio muestra la racha y a Quwi.
 - **Importar**: PDF, imágenes, capturas o texto compartido desde otra app → OCR en el teléfono (ML Kit) → Gemini propone tareas con fecha.
 - **Validar**: lo que propone la IA o llega de Moodle queda *Pendiente de validar* (RN09); para confirmarlo hace falta título y fecha (RN05).
 - **Planificar**: plan de estudio según prioridad, dificultad y horario libre; con IA o local (patrón Strategy). Cada propuesta es un clon del plan vigente (Prototype).

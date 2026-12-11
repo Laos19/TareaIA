@@ -1,6 +1,6 @@
 {
   "name": "@tareia/mcp",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Servidor MCP (stdio) que conecta Claude Code con la API de TARE·IA: actividades pendientes, validación, historial, plan semanal y dashboard",
   "author": "Adriana Rafaela Laos González y Antony Piero Solorzano Zegarra",

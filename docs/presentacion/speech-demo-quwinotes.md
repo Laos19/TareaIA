@@ -14,7 +14,7 @@ Y no lo hace solo: lo acompaña **Quwi**, nuestro cuy. [Mostrar a Quwi en Inicio
 
 Quwi es un cuy, un animal muy nuestro. Lo dibujamos nosotros: blanco, con orejas de nube y una mancha de color sobre el ojo.
 
-Cada estudiante lo personaliza. En la app ya puedes elegir el pelaje naranja, con lentes, o el turquesa: basta mantener presionado a Quwi. [Mantener presionado.] Los accesorios (casco, audífonos, corbata) ya están diseñados y llegan en la siguiente versión.
+Cada estudiante lo personaliza: basta mantener presionado a Quwi. [Mantener presionado.] Elijo el pelaje, naranja o turquesa, y un accesorio: lentes redondos, lentes cuadrados, corbata, casco, audífonos o auriculares. El accesorio se adapta al ánimo: si Quwi se tapa los ojos o se queda a oscuras, los lentes desaparecen, y si se derrite, el casco baja con él. El mismo Quwi aparece en el widget de la pantalla de inicio.
 
 Quwi cambia según cómo vas. [Tocar a Quwi varias veces para pasar por sus emociones.] Si ya estudiaste, celebra. Si se hace tarde y no has avanzado, se pone nervioso. Y si estás por perder la racha, se derrite. La idea es la misma que usa Duolingo: que te dé un poco de pena dejarlo solo.
 

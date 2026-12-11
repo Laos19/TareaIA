@@ -67,13 +67,13 @@ Patrones de diseño: **State** (`EstadoActividad` y trigger `tg_actividad_transi
 <!-- AUTO:metricas:inicio -->
 | Métrica | Valor |
 |---|---|
-| Archivos Kotlin de la app / líneas | 89 / 7864 |
+| Archivos Kotlin de la app / líneas | 93 / 8214 |
 | Tablas PostgreSQL | 11 |
 | Vistas / vistas materializadas | 5 / 1 |
 | Funciones / triggers | 7 / 7 |
 | Changesets de Liquibase | 21 |
 | Endpoints REST | 18 |
-| Pruebas unitarias declaradas (API · app Android) | 47 · 81 |
+| Pruebas unitarias declaradas (API · app Android) | 47 · 92 |
 | Pruebas de integración / sistema (API) | 22 / 11 |
 | Pruebas de interfaz (dashboard Playwright · Compose) | 8 × 2 dispositivos · 16 |
 | Escenarios de aceptación (Gherkin) | 18 |
@@ -1141,7 +1141,7 @@ flowchart TB
 <!-- AUTO:despliegue:fin -->
 
 <!-- AUTO:fecha:inicio -->
-_Secciones generadas automáticamente el 2026-11-26 por `scripts/docs/build-readme.mjs`._
+_Secciones generadas automáticamente el 2026-12-11 por `scripts/docs/build-readme.mjs`._
 <!-- AUTO:fecha:fin -->
 
 ## Ejecutar en local

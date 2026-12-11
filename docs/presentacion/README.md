@@ -1,8 +1,8 @@
-# Presentación: TARE·IA
+# Presentación: QuwiNotes (antes TARE·IA)
 
-Exposición del Proyecto de Unidad II en **SI-784 Calidad y Pruebas de Software** (UPT · FAING · EPIS),
+Exposición del Proyecto de Unidad III en **SI-784 Calidad y Pruebas de Software** (UPT · FAING · EPIS),
 docente Ing. Patrick Cuadros Quiroga. Exponen: Adriana Rafaela Laos González (2023077474) y Antony Piero
-Solorzano Zegarra (2023078696). Duración: unos 20 minutos más preguntas; 18 diapositivas, cada una con notas
+Solorzano Zegarra (2023078696). Duración: unos 20 minutos más preguntas; 20 diapositivas, cada una con notas
 del orador de 60 a 90 segundos.
 
 ## Archivos
@@ -11,8 +11,8 @@ del orador de 60 a 90 segundos.
 |---|---|
 | `index.html` | Presentación en reveal.js 5.1.0 (versión principal). Se carga desde `vendor/`, sin internet. |
 | `styles.css` | Identidad «Tablero periódico» de `docs/MARCA.md`: tinta, papel, resaltador, sello (solo IA) y lacre; Archivo + Atkinson Hyperlegible. Cada diapositiva lleva una celda de tabla periódica y, al pie, el criterio de la rúbrica que cubre. |
-| `TAREIA-presentacion.pdf` | Exportación a PDF (18 páginas, 16:9). Respaldo si falla el navegador. |
-| `TAREIA-presentacion.pptx` | Versión PowerPoint simplificada y fiel, con las mismas notas del orador. Usa Arial y Calibri para no depender de fuentes instaladas. |
+| `QuwiNotes-presentacion.pdf` | Exportación a PDF (20 páginas, 16:9). Respaldo si falla el navegador. |
+| `QuwiNotes-presentacion.pptx` | Versión PowerPoint: una imagen fiel de cada diapositiva (misma tipografía y diseño que el HTML) con las mismas notas del orador. La genera `scripts/build-pptx.cjs`. |
 | `guion-exposicion.md` | Guion repartido entre Adriana y Antony: qué dice cada uno en cada diapositiva y quién responde cada tema. |
 | `guion-demo.md` | Guion minuto a minuto de la demo, plan B para cada falla y checklist previa. |
 | `banco-de-preguntas.md` | Preguntas probables del docente con respuesta corta, agrupadas por criterio de la rúbrica. |

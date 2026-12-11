@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARE·IA · Exposición</title>
-  <meta name="description" content="Exposición del proyecto TARE·IA · SI-784 Calidad y Pruebas de Software · UPT · Adriana Rafaela Laos González y Antony Piero Solorzano Zegarra">
+  <title>QuwiNotes · Exposición</title>
+  <meta name="description" content="Exposición del proyecto QuwiNotes · SI-784 Calidad y Pruebas de Software · UPT · Adriana Rafaela Laos González y Antony Piero Solorzano Zegarra">
   <!-- reveal.js 5.1.0 servido desde la copia local de vendor/: la exposición funciona sin internet -->
   <link rel="stylesheet" href="vendor/reveal.js-5.1.0/dist/reset.css">
   <link rel="stylesheet" href="vendor/reveal.js-5.1.0/dist/reveal.css">
@@ -17,15 +17,15 @@
 <!-- 1 · PORTADA -->
 <section id="portada" class="portada" data-background-color="#1F2A44">
   <div class="fondo-tinta">
-    <p class="eyebrow" style="color:#C9CDD6; font-size:13pt;">Universidad Privada de Tacna · Facultad de Ingeniería · EPIS<br>SI-784 Calidad y Pruebas de Software · Proyecto de Unidad II</p>
+    <p class="eyebrow" style="color:#C9CDD6; font-size:13pt;">Universidad Privada de Tacna · Facultad de Ingeniería · EPIS<br>SI-784 Calidad y Pruebas de Software · Proyecto de Unidad III</p>
     <div style="display:flex; align-items:center; gap:30px; margin-top:44px;">
-      <div class="logo" aria-hidden="true"><p class="z">27</p><p class="s">T<span class="punto">·</span></p><p class="n">TARE·IA</p></div>
-      <h1 style="margin:0;">TARE<span class="punto">·</span>IA</h1>
+      <img src="img/quwi/quwi-naranja-feliz.svg" alt="Quwi, la mascota de QuwiNotes" style="width:150px; height:150px;">
+      <div><h1 style="margin:0;">QuwiNotes</h1><p class="suave" style="font-size:15pt; margin:4px 0 0;">antes TARE·IA · versión 3.0.0</p></div>
     </div>
-    <p style="font-size:22pt; max-width:700px; line-height:1.3; margin-top:26px;">Asistente académico Android que convierte apuntes, PDF y tareas del aula virtual en actividades con fecha, planes de estudio y recordatorios.</p>
+    <p style="font-size:22pt; max-width:700px; line-height:1.3; margin-top:22px;">Asistente académico Android que convierte apuntes, PDF y tareas del aula virtual en actividades con fecha, planes de estudio y recordatorios. Quwi cuida tu racha de estudio.</p>
     <p style="font-size:16pt; margin-top:36px; margin-bottom:4px;"><strong>Adriana Rafaela Laos González</strong> <span class="suave">· 2023077474</span></p>
     <p style="font-size:16pt;"><strong>Antony Piero Solorzano Zegarra</strong> <span class="suave">· 2023078696</span></p>
-    <p class="suave" style="font-size:15pt; margin-top:14px;">Docente: Ing. Patrick Cuadros Quiroga · Tacna, noviembre de 2026</p>
+    <p class="suave" style="font-size:15pt; margin-top:14px;">Docente: Ing. Patrick Cuadros Quiroga · Tacna, diciembre de 2026</p>
     <div class="tablero" aria-hidden="true">
       <div class="t" style="--f:var(--alc);--ft:var(--alc-t)"><p class="z">1</p><p class="s">Pr</p><p class="n">problema</p></div>
       <div class="t vacia"></div>
@@ -39,8 +39,8 @@
     </div>
   </div>
   <aside class="notes">
-    (≈60 s) Buenos días, profesor Cuadros y compañeros. Somos Adriana Laos y Antony Solorzano, y presentamos TARE·IA, nuestro proyecto de la Unidad II de Calidad y Pruebas de Software.
-    TARE·IA es una app Android que ayuda al estudiante a no perder tareas. Le das una foto de tus apuntes, un PDF o las tareas del aula virtual, y la app las convierte en actividades con fecha, arma un plan de estudio y las manda a tu Google Calendar.
+    (≈60 s) Buenos días, profesor Cuadros y compañeros. Somos Adriana Laos y Antony Solorzano, y presentamos QuwiNotes, nuestro proyecto de la Unidad III de Calidad y Pruebas de Software. En la Unidad II se llamaba TARE·IA; en esta versión, la 3.0.0, le dimos nombre propio y una mascota: Quwi, un cuy que cuida tu racha de estudio.
+    QuwiNotes es una app Android que ayuda al estudiante a no perder tareas. Le das una foto de tus apuntes, un PDF o las tareas del aula virtual, y la app las convierte en actividades con fecha, arma un plan de estudio y las manda a tu Google Calendar.
     Pero en este curso lo importante no es solo la app: es cómo comprobamos que funciona. Por eso la mayor parte de la exposición trata de pruebas, análisis estático, infraestructura y automatización.
     El diseño que ven es la identidad de la app: un tablero con forma de tabla periódica. Cada diapositiva tiene su celda arriba a la derecha y, abajo a la izquierda, el criterio de la rúbrica que cubre. Así puede seguir la evaluación punto por punto.
   </aside>
@@ -76,7 +76,7 @@
   <aside class="notes">
     (≈85 s) El problema. Un estudiante de la UPT recibe tareas por muchos lados: el aula virtual, que es Moodle; el sílabo en PDF; sus apuntes; una captura del grupo del curso. Nada de eso llega solo a su calendario, así que copia cada fecha a mano, y ahí aparecen los olvidos y el estudio de última hora.
     Tres datos con fuente. Primero: el metaanálisis de Steel, de 2007, recoge estudios según los cuales entre el 80 y el 95 % de los universitarios procrastina; aclaro que esa cifra la toma de estudios anteriores. Segundo: otro metaanálisis, de Kim y Seo, con 33 estudios y más de 38 mil participantes, encontró que a más procrastinación, menor rendimiento académico. Tercero, para elegir la plataforma: según el INEI, el 98,4 % de los peruanos con educación universitaria usa internet, y el 90 % de los usuarios entra desde el celular. Por eso es una app Android.
-    Un hallazgo que guió el diseño: Garzón y Gil, en 2017, vieron que tener herramientas de gestión del tiempo no basta; lo que ayuda es fijar metas y prioridades. Por eso TARE·IA no es otra agenda: reduce el trabajo de registrar y ordena por urgencia.
+    Un hallazgo que guió el diseño: Garzón y Gil, en 2017, vieron que tener herramientas de gestión del tiempo no basta; lo que ayuda es fijar metas y prioridades. Por eso QuwiNotes no es otra agenda: reduce el trabajo de registrar y ordena por urgencia.
     Nuestra idea: la IA lee las tareas, pero nada llega al calendario sin que el estudiante lo confirme. Las referencias completas, en APA, están en docs/investigacion/problema-y-objetivos.md.
   </aside>
 </section>
@@ -99,7 +99,7 @@
   <p class="mini suave" style="margin-top:12px;">También: OS-3 ≥ 80 % completadas antes de su fecha · OI-3 SUS ≥ 70 · lista completa en docs/investigacion y FD01.</p>
   <p class="criterio"><b>Rúbrica</b> · Objetivos de investigación y de solución medibles</p>
   <aside class="notes">
-    (≈85 s) El objetivo general: en 16 semanas, desarrollar, probar y documentar TARE·IA, logrando que al menos la mitad de las actividades lleguen por IA o Moodle y que el 80 % de las completadas se cierren antes de su fecha, con calidad verificada por pruebas de mutación y análisis estático.
+    (≈85 s) El objetivo general: en 16 semanas, desarrollar, probar y documentar QuwiNotes, logrando que al menos la mitad de las actividades lleguen por IA o Moodle y que el 80 % de las completadas se cierren antes de su fecha, con calidad verificada por pruebas de mutación y análisis estático.
     Cada objetivo específico tiene indicador, meta e instrumento. OS-1: que la mayoría de actividades no se escriban a mano; se mide con la vista v_origen_actividades, pero el valor real sale del piloto, por eso está en ámbar.
     OS-4: que la IA nunca cree eventos sin permiso. Lo garantiza un trigger en la base y lo comprueba la historia HU-03 en Cucumber: cero casos.
     OS-5: cero duplicados. Aquí las pruebas encontraron un defecto real, que vamos a ver más adelante.
@@ -139,9 +139,52 @@
   </aside>
 </section>
 
+<!-- 4b · QUWI Y LA RACHA -->
+<section id="quwi">
+  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">5</p><p class="s">Qw</p><p class="n">quwi</p></div>
+  <p class="eyebrow">Novedad de la versión 3.0.0</p>
+  <h2>Quwi convierte la constancia en <span class="res">racha</span></h2>
+  <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:26px; margin-top:6px; align-items:start;">
+    <div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; text-align:center;">
+        <div><img src="img/quwi/quwi-naranja-feliz.svg" alt="Quwi naranja feliz" style="width:100%;"><p class="mini" style="margin:0;">Mañana · listo</p></div>
+        <div><img src="img/quwi/quwi-naranja-suplica.svg" alt="Quwi naranja suplicando" style="width:100%;"><p class="mini" style="margin:0;">La racha peligra</p></div>
+        <div><img src="img/quwi/quwi-turquesa-derretido.svg" alt="Quwi turquesa derretido" style="width:100%;"><p class="mini" style="margin:0;">Última hora</p></div>
+        <div><img src="img/quwi/quwi-turquesa-celebra.svg" alt="Quwi turquesa celebrando" style="width:100%;"><p class="mini" style="margin:0;">Ya estudió hoy</p></div>
+      </div>
+      <div class="card" style="margin-top:12px; padding:12px 18px; display:flex; gap:16px; align-items:center;">
+        <div style="position:relative; width:92px; height:92px; flex:none;"><img src="img/quwi/quwi-turquesa-feliz.svg" alt="" style="position:absolute; inset:0; width:100%;"><img src="img/quwi/accesorio-casco.svg" alt="" style="position:absolute; inset:0; width:100%;"></div>
+        <div style="position:relative; width:92px; height:92px; flex:none;"><img src="img/quwi/quwi-naranja-feliz.svg" alt="" style="position:absolute; inset:0; width:100%;"><img src="img/quwi/accesorio-lentes.svg" alt="" style="position:absolute; inset:0; width:100%;"></div>
+        <p class="chico" style="margin:0;"><strong>Personalizable:</strong> pelaje naranja o turquesa y 6 accesorios. Mantener presionado a Quwi.</p>
+      </div>
+    </div>
+    <div>
+      <table class="chico">
+        <thead><tr><th>Momento</th><th>Ánimo de Quwi</th></tr></thead>
+        <tbody>
+          <tr><td>Antes de las 12</td><td>feliz, listo, vincha</td></tr>
+          <tr><td>12 a 18 h</td><td>aburrido, asomado</td></tr>
+          <tr><td>18 a 22 h</td><td>suplica, sudando, llora</td></tr>
+          <tr><td>22 a 24 h</td><td>enojado, ojos rojos</td></tr>
+          <tr><td>Racha perdida</td><td>dormido, solito</td></tr>
+          <tr><td>Ya estudió</td><td>celebra, música, on fire</td></tr>
+        </tbody>
+      </table>
+      <p class="mini suave" style="margin-top:10px;"><strong>Un solo widget</strong> de pantalla de inicio: cambia la imagen, no el widget. 17 emociones · probado con <code>SelectorQuwiTest</code> y <code>AccesorioQuwiTest</code>.</p>
+    </div>
+  </div>
+  <p class="criterio"><b>Rúbrica</b> · Código fuente en GitHub · Presentación</p>
+  <aside class="notes">
+    (≈75 s) Lo nuevo de esta versión es Quwi, un cuy que diseñamos nosotros. Su trabajo es convertir la constancia en una racha: cada día que completas al menos una tarea, la racha sube.
+    Quwi cambia de ánimo según la hora y el estado de tu racha. En la mañana está listo; en la tarde, aburrido; si son más de las seis y no has estudiado, empieza a suplicar y a sudar; a última hora se derrite o se enoja; si pierdes la racha, se queda dormido y solito; y cuando ya estudiaste, celebra.
+    Es un solo widget para la pantalla de inicio: no hicimos veinte widgets, hicimos uno que cambia la imagen. La lógica que decide el ánimo está probada con dos clases de prueba: SelectorQuwiTest, que verifica la racha y el grupo por hora, y AccesorioQuwiTest, que verifica que, por ejemplo, los lentes desaparezcan cuando Quwi se tapa los ojos.
+    Cada estudiante lo personaliza: pelaje naranja o turquesa y seis accesorios. Lo muestro en la demo.
+  </aside>
+</section>
+
 <!-- 5 · ARQUITECTURA -->
 <section id="arquitectura">
-  <div class="celda" style="--f:var(--tra);--ft:var(--tra-t)"><p class="z">5</p><p class="s">Ar</p><p class="n">arquitectura</p></div>
+  <div class="celda" style="--f:var(--tra);--ft:var(--tra-t)"><p class="z">6</p><p class="s">Ar</p><p class="n">arquitectura</p></div>
   <p class="eyebrow">Arquitectura por capas</p>
   <h2>Tres piezas, cada una con capas separadas</h2>
   <div style="display:grid; grid-template-columns:1.1fr auto 1fr auto 1fr; gap:10px; margin-top:12px; align-items:stretch;">
@@ -185,7 +228,7 @@
 
 <!-- 6 · PATRONES -->
 <section id="patrones">
-  <div class="celda" style="--f:var(--tra);--ft:var(--tra-t)"><p class="z">6</p><p class="s">Pa</p><p class="n">patrones</p></div>
+  <div class="celda" style="--f:var(--tra);--ft:var(--tra-t)"><p class="z">7</p><p class="s">Pa</p><p class="n">patrones</p></div>
   <p class="eyebrow">Patrones de diseño</p>
   <h2>Nueve patrones, cada uno resuelve un problema real</h2>
   <div class="tabla-periodica" style="grid-template-columns:repeat(5, 1fr); margin-top:6px;">
@@ -218,7 +261,7 @@
 
 <!-- 7 · BASE DE DATOS Y NUBE -->
 <section id="bd">
-  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">7</p><p class="s">Bd</p><p class="n">datos</p></div>
+  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">8</p><p class="s">Bd</p><p class="n">datos</p></div>
   <p class="eyebrow">Base de datos y nube</p>
   <h2>Las reglas importantes también viven en PostgreSQL</h2>
   <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:14px; margin-top:20px;">
@@ -255,7 +298,7 @@
 
 <!-- 8 · REQUISITOS NO FUNCIONALES -->
 <section id="rnf">
-  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">8</p><p class="s">Nf</p><p class="n">rnf</p></div>
+  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">9</p><p class="s">Nf</p><p class="n">rnf</p></div>
   <p class="eyebrow">Requisitos no funcionales</p>
   <h2>Sesiones, historial, caché, logs y telemetría</h2>
   <table style="margin-top:10px;">
@@ -281,7 +324,7 @@
 
 <!-- 9 · PRUEBAS -->
 <section id="pruebas">
-  <div class="celda" style="--f:var(--met);--ft:var(--met-t)"><p class="z">9</p><p class="s">Pu</p><p class="n">pruebas</p></div>
+  <div class="celda" style="--f:var(--met);--ft:var(--met-t)"><p class="z">10</p><p class="s">Pu</p><p class="n">pruebas</p></div>
   <p class="eyebrow">Pirámide de pruebas · resultados reales</p>
   <h2>Todo en verde, y las pruebas encontraron 3 defectos</h2>
   <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:28px; margin-top:8px;">
@@ -312,7 +355,7 @@
 
 <!-- 10 · ANÁLISIS ESTÁTICO -->
 <section id="estatico">
-  <div class="celda" style="--f:var(--hal);--ft:var(--hal-t)"><p class="z">10</p><p class="s">Sq</p><p class="n">estático</p></div>
+  <div class="celda" style="--f:var(--hal);--ft:var(--hal-t)"><p class="z">11</p><p class="s">Sq</p><p class="n">estático</p></div>
   <p class="eyebrow">Análisis estático automatizado</p>
   <h2>Tres herramientas, tres miradas distintas</h2>
   <div class="grid3" style="margin-top:24px;">
@@ -347,7 +390,7 @@
 
 <!-- 11 · TERRAFORM Y COSTOS -->
 <section id="terraform">
-  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">11</p><p class="s">Tf</p><p class="n">terraform</p></div>
+  <div class="celda" style="--f:var(--gas);--ft:var(--gas-t)"><p class="z">12</p><p class="s">Tf</p><p class="n">terraform</p></div>
   <p class="eyebrow">Infraestructura como código</p>
   <h2>La nube se crea con Terraform y cuesta <span class="res">USD 0</span></h2>
   <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:26px; margin-top:22px;">
@@ -382,7 +425,7 @@
 
 <!-- 12 · RELEASE Y DESPLIEGUE -->
 <section id="release">
-  <div class="celda" style="--f:var(--alct);--ft:var(--alct-t)"><p class="z">12</p><p class="s">Rl</p><p class="n">release</p></div>
+  <div class="celda" style="--f:var(--alct);--ft:var(--alct-t)"><p class="z">13</p><p class="s">Rl</p><p class="n">release</p></div>
   <p class="eyebrow">Release y despliegue</p>
   <h2>Un merge a main termina en producción, solo</h2>
   <div class="flujo" style="margin-top:36px;">
@@ -395,7 +438,7 @@
   </div>
   <div class="grid3" style="margin-top:44px;">
     <div class="card"><h3>API</h3><p class="mini" style="margin:0;">tareia-api.onrender.com</p></div>
-    <div class="card"><h3>Swagger</h3><p class="mini" style="margin:0;">tareia-api.onrender.com/api/docs</p></div>
+    <div class="card" style="border:2px solid var(--exito);"><h3>Release v3.0.0</h3><p class="mini" style="margin:0;">quwinotes-android-3.0.0.apk en GitHub Releases</p></div>
     <div class="card"><h3>Dashboard</h3><p class="mini" style="margin:0;">tareia-dashboard.onrender.com</p></div>
   </div>
   <p class="criterio"><b>Rúbrica</b> · Release + despliegue · Contribuciones</p>
@@ -404,14 +447,14 @@
     Todo empieza con commits convencionales: feat para una función nueva, fix para una corrección. Con eso, release-please calcula la siguiente versión y escribe el CHANGELOG.
     Al publicar la versión se generan los artefactos: el APK de Android, la API, el dashboard y el paquete del servidor MCP, y se adjuntan en GitHub Releases.
     Después se aplican los cambios de Liquibase en la base de producción, se llaman los deploy hooks de Render y, al final, una prueba de humo consulta el endpoint de salud. Si no responde, el workflow falla y nos enteramos.
-    Abajo están las direcciones de producción: la API, su documentación Swagger y el dashboard. [Confirmar las URLs con terraform output antes de exponer.]
+    La versión 3.0.0 ya está publicada así: el Release trae el APK quwinotes-android-3.0.0.apk. Abajo están la API, el Release y el dashboard. [Confirmar las URLs con terraform output antes de exponer.]
     Los commits convencionales también sirven para ver las contribuciones de cada integrante en el historial.
   </aside>
 </section>
 
 <!-- 13 · DOCUMENTACIÓN AUTOMÁTICA -->
 <section id="docs">
-  <div class="celda" style="--f:var(--alct);--ft:var(--alct-t)"><p class="z">13</p><p class="s">Dc</p><p class="n">docs</p></div>
+  <div class="celda" style="--f:var(--alct);--ft:var(--alct-t)"><p class="z">14</p><p class="s">Dc</p><p class="n">docs</p></div>
   <p class="eyebrow">Documentación automática</p>
   <h2>La documentación se genera desde el código</h2>
   <div class="grid2" style="margin-top:30px;">
@@ -446,7 +489,7 @@
 
 <!-- 14 · DASHBOARD -->
 <section id="dashboard">
-  <div class="celda" style="--f:var(--lan);--ft:var(--lan-t)"><p class="z">14</p><p class="s">Da</p><p class="n">dashboard</p></div>
+  <div class="celda" style="--f:var(--lan);--ft:var(--lan-t)"><p class="z">15</p><p class="s">Da</p><p class="n">dashboard</p></div>
   <p class="eyebrow">Dashboard de utilización</p>
   <h2>Así sabemos cómo se usa la app</h2>
   <div style="display:grid; grid-template-columns:2.3fr 1fr; gap:24px; margin-top:4px; align-items:start;">
@@ -472,9 +515,47 @@
   </aside>
 </section>
 
+<!-- 14b · UNIDAD III: USO REAL -->
+<section id="unidad3">
+  <div class="celda" style="--f:var(--lan);--ft:var(--lan-t)"><p class="z">16</p><p class="s">Tm</p><p class="n">telemetría</p></div>
+  <p class="eyebrow">Unidad III · semanas 2 a 4</p>
+  <h2>Medir el uso real: telemetría, video y 50 usuarios</h2>
+  <div class="flujo" style="margin-top:18px;">
+    <div class="paso"><p class="t">App</p><p>eventos sin datos personales</p></div><span class="flecha">→</span>
+    <div class="paso"><p class="t">API</p><p><code>POST /api/eventos</code></p></div><span class="flecha">→</span>
+    <div class="paso"><p class="t">PostgreSQL</p><p>vistas y <code>mv_uso_diario</code></p></div><span class="flecha">→</span>
+    <div class="paso"><p class="t">telemetria.yml</p><p>cada lunes</p></div><span class="flecha">→</span>
+    <div class="paso" style="border-color:var(--exito);"><p class="t">Reporte</p><p>docs/telemetria</p></div>
+  </div>
+  <div class="grid3" style="margin-top:22px;">
+    <div class="card">
+      <h3>Reporte de telemetría</h3>
+      <p class="chico" style="margin:0;">Activos por semana, uso diario, funciones y pantallas más usadas, y lectura frente a <strong>OS-1, OS-3 y OS-7</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>Video ≤ 10 min</h3>
+      <p class="chico" style="margin:0;">Guion minuto a minuto: problema, Quwi, aula virtual, IA, plan, calidad y telemetría.</p>
+    </div>
+    <div class="card">
+      <h3>50 videos de usuarios</h3>
+      <p class="chico" style="margin:0;">Protocolo con consentimiento y registro de las 50 grabaciones, cruzable con la telemetría.</p>
+    </div>
+  </div>
+  <div class="card marca" style="margin-top:18px; padding:14px 24px;">
+    <p class="grande" style="margin:0;">docs/telemetria/reporte-telemetria.md · también en laos19.github.io/TareaIA</p>
+  </div>
+  <p class="criterio"><b>Rúbrica</b> · Dashboard de utilización · Telemetría (semanas 2–4)</p>
+  <aside class="notes">
+    (≈70 s) En las semanas dos a cuatro de la Unidad III pedían medir el uso real. Así fluye la telemetría: la app envía eventos en lotes, sin datos personales; la API los guarda; PostgreSQL los resume en vistas; y cada lunes el workflow telemetria.yml entra como administrador, refresca la vista materializada, lee el dashboard y publica un reporte en docs/telemetria.
+    El reporte trae los estudiantes activos de la semana, el uso diario, las funciones y pantallas más usadas, y compara contra nuestros objetivos: OS-1, que la mitad de las actividades lleguen por IA o Moodle; OS-3, completadas a tiempo; y OS-7, estabilidad.
+    Somos honestos: si la API de producción no responde, el reporte se genera con los datos de demostración y lo dice en la primera línea.
+    Además preparamos el guion del video de presentación de menos de diez minutos y el protocolo para los cincuenta videos de estudiantes, con su registro, que se puede cruzar con la telemetría día por día.
+  </aside>
+</section>
+
 <!-- 15 · RETO: INTEGRACIONES -->
 <section id="reto">
-  <div class="celda" style="--f:var(--resaltador);--ft:var(--sobre-resaltador)"><p class="z">15</p><p class="s">Ia</p><p class="n">reto</p></div>
+  <div class="celda" style="--f:var(--resaltador);--ft:var(--sobre-resaltador)"><p class="z">17</p><p class="s">Ia</p><p class="n">reto</p></div>
   <p class="eyebrow">Reto · integraciones</p>
   <h2>Pedían 3 integraciones: hicimos 5</h2>
   <div class="tabla-periodica" style="grid-template-columns:repeat(5, 1fr); margin-top:22px; grid-auto-rows:minmax(215px, auto);">
@@ -508,7 +589,7 @@
 
 <!-- 16 · DEMO -->
 <section id="demo">
-  <div class="celda" style="--f:var(--met);--ft:var(--met-t)"><p class="z">16</p><p class="s">De</p><p class="n">demo</p></div>
+  <div class="celda" style="--f:var(--met);--ft:var(--met-t)"><p class="z">18</p><p class="s">De</p><p class="n">demo</p></div>
   <p class="eyebrow">Demo en vivo · 4 minutos</p>
   <h2>Veámoslo funcionar</h2>
   <div class="grid2" style="margin-top:14px; grid-template-columns:1.4fr 1fr;">
@@ -537,7 +618,7 @@
 
 <!-- 17 · CONCLUSIONES -->
 <section id="conclusiones">
-  <div class="celda" style="--f:var(--nom);--ft:var(--nom-t)"><p class="z">17</p><p class="s">Co</p><p class="n">cierre</p></div>
+  <div class="celda" style="--f:var(--nom);--ft:var(--nom-t)"><p class="z">19</p><p class="s">Co</p><p class="n">cierre</p></div>
   <p class="eyebrow">Conclusiones y trabajo futuro</p>
   <h2>Lo que aprendimos y lo que sigue</h2>
   <div class="grid2" style="margin-top:24px;">
@@ -548,12 +629,13 @@
         <li>La mutación midió si las pruebas sirven, no solo si existen.</li>
         <li>«La IA propone, tú decides» se cumple en app, API y BD.</li>
         <li>Todo automatizado, con <strong>USD 0</strong> al mes.</li>
+        <li>Quwi le da a la app un motivo para volver cada día.</li>
       </ul>
     </div>
     <div class="card">
       <h3>Trabajo futuro</h3>
       <ul class="chico" style="line-height:1.5;">
-        <li>Piloto con estudiantes de la UPT para medir el uso real.</li>
+        <li>Completar los 50 videos y leer la telemetría semanal del piloto.</li>
         <li>Subir Pitest de 68,4 % a 75 % o más.</li>
         <li>Pruebas Compose en más dispositivos.</li>
         <li>Recordatorios push y prueba cerrada en Play Store.</li>
@@ -572,7 +654,7 @@
 <section id="cierre" class="cierre" data-background-color="#1F2A44">
   <div class="fondo-tinta">
     <div style="display:flex; align-items:center; gap:30px; margin-top:40px;">
-      <div class="logo" aria-hidden="true"><p class="z">27</p><p class="s">T<span class="punto">·</span></p><p class="n">TARE·IA</p></div>
+      <img src="img/quwi/quwi-turquesa-celebra.svg" alt="Quwi celebrando" style="width:170px; height:170px;">
       <div>
         <h1 style="font-size:60pt; margin:0;">Gracias<span class="punto">·</span></h1>
         <p style="font-size:26pt; margin:6px 0 0 0;">¿Preguntas?</p>
@@ -581,13 +663,14 @@
     <div style="margin-top:56px; display:grid; grid-template-columns:auto 1fr; gap:10px 26px;">
       <p class="suave" style="font-size:16pt; margin:0;">Repositorio</p><p style="font-size:17pt; margin:0;">github.com/Laos19/TareaIA</p>
       <p class="suave" style="font-size:16pt; margin:0;">Documentación</p><p style="font-size:17pt; margin:0;">laos19.github.io/TareaIA</p>
+      <p class="suave" style="font-size:16pt; margin:0;">APK v3.0.0</p><p style="font-size:17pt; margin:0;">github.com/Laos19/TareaIA/releases/latest</p>
       <p class="suave" style="font-size:16pt; margin:0;">API · Swagger</p><p style="font-size:17pt; margin:0;">tareia-api.onrender.com/api/docs</p>
       <p class="suave" style="font-size:16pt; margin:0;">Dashboard</p><p style="font-size:17pt; margin:0;">tareia-dashboard.onrender.com</p>
     </div>
     <p class="suave" style="position:absolute; left:72px; bottom:44px; font-size:14pt; margin:0;">Adriana Rafaela Laos González · Antony Piero Solorzano Zegarra · SI-784 · UPT · 2026</p>
   </div>
   <aside class="notes">
-    (≈60 s) Eso es TARE·IA. Muchas gracias por su atención.
+    (≈60 s) Eso es QuwiNotes. Quwi y nosotros les agradecemos su atención.
     Aquí dejamos los enlaces: el repositorio en GitHub, la documentación en GitHub Pages con cada clase y método, la API con su Swagger y el dashboard.
     Queremos agradecer al profesor por la rúbrica: nos obligó a automatizar cosas que normalmente se dejan para el final, como los reportes de costos o la documentación de cada clase. Ahora, con gusto respondemos sus preguntas. Para cada pregunta vamos a repetirla en voz alta, responder en menos de un minuto y, si sirve, abrir el archivo o el reporte en vivo. Si hay algo que no medimos, lo vamos a decir así, y lo anotamos como trabajo futuro. Las respuestas preparadas están en banco-de-preguntas.md.
   </aside>

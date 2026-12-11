@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.1](https://github.com/Laos19/TareaIA/compare/v3.0.0...v3.0.1) (2026-12-11)
+
+
+### 📚 Documentación
+
+* **pages:** portada como QuwiNotes con telemetría, entrega de la Unidad III y videos ([930925d](https://github.com/Laos19/TareaIA/commit/930925d2c9b29976b0cadbb9b148527d33add2a8))
+* **pages:** portada QuwiNotes con telemetría y entrega de la Unidad III ([bdf5f75](https://github.com/Laos19/TareaIA/commit/bdf5f75f5eef98918494f95fcff971d8776eaf4f))
+* **presentacion:** diapositivas de QuwiNotes 3.0.0 ([bd2d475](https://github.com/Laos19/TareaIA/commit/bd2d4751b9dfa37c3c6df685833dc97822e7d60e))
+* **presentacion:** diapositivas de QuwiNotes 3.0.0 para la Unidad III ([13e5570](https://github.com/Laos19/TareaIA/commit/13e55709ae6df0b93dfd986c858ec42eba682046))
+* **telemetria:** reporte de utilización 2026-12-11 ([fe9e1c9](https://github.com/Laos19/TareaIA/commit/fe9e1c94715c25a6fbc4e4f51af1b3e918ef023f))
+
 ## [3.0.0](https://github.com/Laos19/TareaIA/releases/tag/v3.0.0) (2026-12-11)
 
 ### ✨ Funcionalidades

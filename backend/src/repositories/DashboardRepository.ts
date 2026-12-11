@@ -27,7 +27,8 @@ export class DashboardRepository {
   async obtener(): Promise<Dashboard> {
     const [resumen] = await this.db.query<Dashboard['resumen']>(
       `SELECT (SELECT count(*) FROM usuario WHERE rol = 'estudiante') AS usuarios,
-              (SELECT count(DISTINCT usuario_id) FROM sesion WHERE iniciada_en >= now() - interval '7 days') AS "usuariosActivos7d",
+              (SELECT count(DISTINCT s.usuario_id) FROM sesion s JOIN usuario u ON u.id = s.usuario_id
+                WHERE u.rol = 'estudiante' AND s.iniciada_en >= now() - interval '7 days') AS "usuariosActivos7d",
               (SELECT count(*) FROM actividad WHERE eliminado_en IS NULL) AS actividades,
               r.abiertas AS "sesionesAbiertas", r.ultimos_7_dias AS "sesiones7d", r.duracion_media_min AS "duracionMediaMin",
               (SELECT count(*) FROM evento WHERE creado_en >= now() - interval '30 days') AS "eventos30d",

@@ -34,7 +34,7 @@
       «Informe de laboratorio de Base de Datos — entregar el viernes 28») y un PDF corto de sílabo.
 - [ ] Revisar que Google Calendar de la cuenta de prueba no tenga ya esa tarea (para que se vea el alta).
 - [ ] Grabar un **video de respaldo** de 3 minutos con la misma secuencia (plan C).
-- [ ] Copiar a una USB: `TAREIA-presentacion.pdf`, `TAREIA-presentacion.pptx` y el video.
+- [ ] Copiar a una USB: `QuwiNotes-presentacion.pdf`, `QuwiNotes-presentacion.pptx` y el video.
 - [ ] Repasar `banco-de-preguntas.md`, en especial las de pruebas, mutación y análisis estático.
 
 **El día de la exposición (30 minutos antes)**

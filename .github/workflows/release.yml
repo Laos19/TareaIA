@@ -103,7 +103,7 @@ jobs:
           mkdir -p dist-release "$REPORTS"
           version=$(node -p "require('./package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "dist-release/tareia-android-$version.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist-release/quwinotes-android-$version.apk"
           (cd dashboard/dist && zip -qr "$GITHUB_WORKSPACE/dist-release/tareia-dashboard-$version.zip" .)
           zip -qr "dist-release/tareia-api-$version.zip" backend/dist backend/package.json package.json package-lock.json
           (cd integrations/mcp && npm pack --pack-destination "$GITHUB_WORKSPACE/dist-release" >/dev/null) || echo "::warning::no se pudo empaquetar el servidor MCP"
@@ -116,7 +116,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "TARE·IA $TAG" --generate-notes --verify-tag
+            gh release create "$TAG" --title "QuwiNotes $TAG" --generate-notes --verify-tag
           fi
           gh release upload "$TAG" dist-release/* --clobber
 

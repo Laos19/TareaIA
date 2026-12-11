@@ -39,8 +39,11 @@ internal fun AuthScreen(
     ) {
         Column(Modifier.widthIn(max = 520.dp).verticalScroll(rememberScrollState()).padding(20.dp)) {
             SurfaceCard {
-                CeldaMarca(lado = 72.dp)
-                PageHeading("TARE·IA", "Accede con Google para administrar tus actividades académicas")
+                QuwiDibujo(
+                    com.tareia.app.quwi.AnimoQuwi.Feliz, com.tareia.app.quwi.Pelaje.Naranja, com.tareia.app.quwi.AccesorioQuwi.Lentes,
+                    Modifier.size(120.dp, 137.dp).align(Alignment.CenterHorizontally),
+                )
+                PageHeading("QuwiNotes", "Accede con Google para administrar tus actividades académicas")
                 AppButton("Continuar con Google", onGoogleLogin, enabled = !googleBusy)
                 if (googleBusy) PuntoPensando("Conectando con Google…")
                 if (googleMessage.isNotBlank()) Text(googleMessage, color = MaterialTheme.colorScheme.error)

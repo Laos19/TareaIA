@@ -1,0 +1,133 @@
+name: "Reporte de telemetría"
+
+# Unidad III (semanas 2–4): reporte de telemetría de utilización de la aplicación.
+# Lee el dashboard de uso de la API (eventos que envía la app Android) y publica el reporte en
+# docs/telemetria/, como resumen del workflow y como artefacto descargable.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # lunes 08:17 hora de Perú
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/telemetria/**"
+      - ".github/workflows/telemetria.yml"
+
+permissions:
+  contents: write # guarda el reporte en docs/telemetria/
+
+concurrency:
+  group: telemetria
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NODE_VERSION: "22"
+  API_URL: ${{ vars.API_URL || 'https://tareia-api.onrender.com' }}
+
+jobs:
+  reporte:
+    name: Telemetría de utilización
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tareia
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 1) Datos de producción (API desplegada)
+        id: prod
+        env:
+          # Cuenta administradora: secrets propios o, si no existen, la cuenta demo publicada en el README.
+          ADMIN_EMAIL: ${{ secrets.TELEMETRIA_EMAIL || 'admin@demo.tareia.pe' }}
+          ADMIN_PASSWORD: ${{ secrets.TELEMETRIA_PASSWORD || 'tareia2026' }}
+        run: |
+          mkdir -p reports
+          base="${API_URL%/}/api"
+          # El plan Free de Render suspende la API: se reintenta hasta ~4 min mientras despierta.
+          for i in $(seq 1 24); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$base/health" || true)
+            [ "$code" = "200" ] && break
+            echo "health intento $i: HTTP $code"; sleep 10
+          done
+          if [ "$code" != "200" ]; then echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          body=$(jq -n --arg e "$ADMIN_EMAIL" --arg p "$ADMIN_PASSWORD" '{email:$e,password:$p,origen:"web",dispositivo:"workflow telemetria"}')
+          token=$(curl -s --max-time 30 -H 'content-type: application/json' -d "$body" "$base/auth/login" | jq -r '.token // empty')
+          if [ -z "$token" ]; then echo "::warning::No se pudo iniciar sesión como administrador en producción"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::add-mask::$token"
+          curl -s --max-time 60 -X POST -H "authorization: Bearer $token" "$base/dashboard/refrescar" > /dev/null || true
+          if curl -sf --max-time 60 -H "authorization: Bearer $token" "$base/dashboard" -o reports/dashboard.json && jq -e '.resumen' reports/dashboard.json > /dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 2) Respaldo — entorno efímero con los datos de demostración
+        if: steps.prod.outputs.ok != 'true'
+        env:
+          LIQUIBASE_COMMAND_URL: jdbc:postgresql://localhost:5432/tareia
+          LIQUIBASE_COMMAND_USERNAME: postgres
+          LIQUIBASE_COMMAND_PASSWORD: postgres
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/tareia
+          DB_SSL: disable
+          PORT: "8080"
+        run: |
+          echo "::notice::La API de producción no respondió: el reporte se genera con los datos semilla (Liquibase 900-datos-demo)."
+          npm ci
+          .github/scripts/liquibase.sh update
+          npm run build -w backend
+          JWT_SECRET="$(openssl rand -hex 32)" node backend/dist/server.js > reports/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8080/api/health > /dev/null && break; sleep 1; done
+          token=$(curl -s -H 'content-type: application/json' \
+            -d '{"email":"admin@demo.tareia.pe","password":"tareia2026","origen":"web","dispositivo":"workflow telemetria"}' \
+            http://localhost:8080/api/auth/login | jq -r '.token')
+          curl -s -X POST -H "authorization: Bearer $token" http://localhost:8080/api/dashboard/refrescar > /dev/null
+          curl -sf -H "authorization: Bearer $token" http://localhost:8080/api/dashboard -o reports/dashboard.json
+
+      - name: 3) Generar el reporte
+        run: |
+          if [ "${{ steps.prod.outputs.ok }}" = "true" ]; then
+            fuente="API de producción ($API_URL)"
+          else
+            fuente="entorno efímero de CI con datos de demostración (la API de producción no respondió)"
+          fi
+          node scripts/telemetria/reporte-telemetria.mjs reports/dashboard.json docs/telemetria/reporte-telemetria.md "$fuente"
+          cp reports/dashboard.json docs/telemetria/dashboard.json
+          cat docs/telemetria/reporte-telemetria.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 4) Guardar el reporte en el repositorio
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/telemetria/
+          if git diff --cached --quiet; then echo "Sin cambios en el reporte"; exit 0; fi
+          git commit -m "docs(telemetria): reporte de utilización $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          echo "::warning::No se pudo guardar el reporte en main; queda como artefacto"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reporte-telemetria
+          path: |
+            docs/telemetria/
+            reports/
+          retention-days: 90

@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.tareia.app.AppSnapshot
 import com.tareia.app.StudySession
 import com.tareia.app.ui.components.PageHeading
+import com.tareia.app.ui.components.QuwiCard
 import com.tareia.app.ui.components.SectionTitle
 import com.tareia.app.ui.components.SurfaceCard
 import com.tareia.app.ui.components.TaskCard
@@ -40,6 +41,7 @@ internal fun DashboardScreen(data: AppSnapshot) {
         it.dueDate >= today && runCatching { LocalDate.parse(it.dueDate).isBefore(LocalDate.now().plusDays(8)) }.getOrDefault(false)
     }
     PageHeading("Hola, ${data.profile.name.substringBefore(' ')}", "Resumen de tu actividad académica")
+    QuwiCard()
     // Con letra grande, tres columnas parten las palabras («Pendiente/s»): se apilan en una.
     val columnas = if (LocalDensity.current.fontScale >= 1.3f) 1 else 3
     FlowRow(

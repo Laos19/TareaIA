@@ -1,6 +1,6 @@
 # Reporte de telemetría de utilización — QuwiNotes
 
-> Generado automáticamente el **2026-12-11 17:32 UTC** por el workflow `telemetria.yml`.
+> Generado automáticamente el **2026-12-11 18:18 UTC** por el workflow `telemetria.yml`.
 > Fuente de datos: **entorno efímero de CI con datos de demostración (la API de producción no respondió)** (`GET /api/dashboard`, vistas de PostgreSQL alimentadas por los eventos que envía la app).
 > La telemetría no guarda datos personales: solo tipo de evento, pantalla y fecha (ver `backend/src/dominio/privacidad.ts`).
 
@@ -9,8 +9,8 @@
 | Indicador | Valor |
 |---|---:|
 | Estudiantes registrados | 1 |
-| Estudiantes activos (últimos 7 días) | 2 |
-| Tasa de actividad semanal | 200.0 % |
+| Estudiantes activos (últimos 7 días) | 1 |
+| Tasa de actividad semanal | 100.0 % |
 | Sesiones (últimos 7 días) | 13 |
 | Duración media de sesión | 25.6 min |
 | Sesiones abiertas ahora | 1 |
@@ -121,7 +121,7 @@ pie showData
 | Objetivo (docs/investigacion/problema-y-objetivos.md) | Métrica del reporte | Meta | Valor actual |
 |---|---|---:|---:|
 | OS-1 · Que la mayoría de actividades no se escriban a mano | Origen IA + Moodle / total | ≥ 50 % | 50.0 % |
-| Adopción: estudiantes que usan la app cada semana | Activos 7 d / registrados | — | 200.0 % |
+| Adopción: estudiantes que usan la app cada semana | Activos 7 d / registrados | — | 100.0 % |
 | OS-3 · Cumplimiento: tareas registradas que se completan | Completadas / creadas (30 d) | ≥ 80 % | 0.0 % |
 | Hábito: días seguidos de uso (racha de Quwi) | Días con uso / días del periodo | — | 96.7 % |
 | OS-7 · La app no falla en manos de los usuarios | Errores de cliente en 7 días | ≈ 0 | 0 |

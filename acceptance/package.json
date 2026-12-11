@@ -1,6 +1,6 @@
 {
   "name": "@tareia/acceptance",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Pruebas de aceptación de usuario de TARE·IA (Cucumber, Gherkin en español)",
   "type": "module",
